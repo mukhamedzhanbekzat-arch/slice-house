@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slice House — учебный сайт пиццерии: меню, история и контакты.">
+  <title>О нас и контакты — Slice House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html" aria-label="Slice House — главная">Slice House<span>.</span></a>
+      <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a class="active" href="about.html" aria-current="page">О нас и контакты</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">☾ Тёмная</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-open">Меню</span><span class="burger-close">Закрыть ×</span></button>
+    </div>
+  </header>
+
+  <main>
+      <!-- Секция 5: узкий центрированный текст над широкой фотографией.
+           Содержимое расположено вертикально на всех размерах экрана. -->
+      <section class="story-section" aria-labelledby="story-title">
+        <div class="container">
+          <div class="story-copy"><p class="eyebrow">НАША ИСТОРИЯ</p><h1 id="story-title">Всё начинается с печи.</h1><p class="story-intro">Slice House — место, где каждый найдёт свой любимый кусочек.</p><p>Мы задумали место, в котором можно остановиться посреди шумного дня: встретить друзей, разделить пиццу и поговорить без спешки. Знакомые ингредиенты, понятные сочетания и тёплая атмосфера — вот наша идея.</p></div>
+          <figure class="story-photo"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1400&amp;h=560&amp;fit=crop&amp;q=85" width="1400" height="560" alt="Пицца на деревянной лопате перед горячей печью" loading="lazy"><figcaption>Fatto con amore. Сделано с любовью.</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- Секция 6: слева выделенный адресный блок, справа четыре информационных
+           блока с переносом. На телефоне правая часть остаётся отдельным списком. -->
+      <section class="contacts-section container" id="contacts" aria-labelledby="contacts-title">
+        <div class="section-heading"><div><p class="eyebrow">ДО ВСТРЕЧИ</p><h2 id="contacts-title">Твой столик уже ждёт.</h2></div></div>
+        <div class="contact-layout">
+          <address class="address-card"><span class="address-symbol" aria-hidden="true">↗</span><h3>Загляни в Slice House</h3><p>Алматы, Казахстан</p><p class="address-note">Приходи за пиццей.<br>Оставайся ради компании.</p><a class="text-link" href="mailto:hello@slicehouse.example">hello@slicehouse.example</a></address>
+          <div class="contact-facts">
+            <article><h3>Когда мы открыты</h3><p>Ежедневно<br><strong>11:00 — 23:00</strong></p></article>
+            <article><h3>Как заказать</h3><p>Выбери пиццу в меню.<br>Заказ можно сделать у кассы.</p></article>
+            <article><h3>С собой или в зале</h3><p>Останься за столом<br>или забери заказ с собой.</p></article>
+            <article><h3>Есть вопрос?</h3><p>Уточни состав блюда<br>перед оформлением заказа.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="booking-section container" id="booking" aria-labelledby="booking-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">БРОНИРОВАНИЕ</p><h2 id="booking-title">Забронировать столик</h2></div>
+          <p>Оставьте заявку на столик. Укажите дату и число гостей.</p>
+        </div>
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-field"><label for="name">Имя</label><input id="name" name="name" maxlength="100" type="text" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error" aria-live="polite"></p></div>
+          <div class="form-field"><label for="email">Email</label><input id="email" name="email" maxlength="254" type="email" autocomplete="email" placeholder="name@mail.kz" required aria-describedby="email-error"><p class="error" id="email-error" aria-live="polite"></p></div>
+          <div class="form-field"><label for="phone">Телефон</label><input id="phone" name="phone" maxlength="32" type="tel" autocomplete="tel" placeholder="+7 701 123 45 67" required aria-describedby="phone-error"><p class="error" id="phone-error" aria-live="polite"></p></div>
+          <div class="form-field"><label for="date">Дата</label><input id="date" name="date" type="date" required aria-describedby="date-error"><p class="error" id="date-error" aria-live="polite"></p></div>
+          <div class="form-field"><label for="guests">Количество гостей (1–10)</label><input id="guests" name="guests" type="number" min="1" max="10" inputmode="numeric" required aria-describedby="guests-error"><p class="error" id="guests-error" aria-live="polite"></p></div>
+          <button class="button" type="submit">Забронировать</button>
+        </form>
+        <p class="form-success is-hidden" id="booking-success" role="status"></p>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand"><a class="logo" href="index.html">Slice House<span>.</span></a><p>Хорошая пицца.<br>Хорошая компания.</p></div>
+        <div class="footer-contact"><h2>Контакты</h2><address>Алматы, Казахстан<br><a href="mailto:hello@slicehouse.example">hello@slicehouse.example</a><br>Ежедневно, 11:00 — 23:00</address></div>
+        <nav class="footer-nav" aria-label="Навигация в подвале"><h2>Страницы</h2><ul><li><a href="index.html">Главная</a></li><li><a href="menu.html">Меню</a></li><li><a href="about.html">О нас и контакты</a></li></ul></nav>
+        <div class="footer-social"><h2>Социальные сети</h2><ul><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li><li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Slice House. Учебный проект.</p><p>Пиццерия, цены и контакты вымышленные.<br>Ссылки на социальные сети ведут на главные страницы платформ.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

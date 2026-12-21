@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slice House — учебный сайт пиццерии: меню, история и контакты.">
+  <title>Управление — Slice House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html" aria-label="Slice House — главная">Slice House<span>.</span></a>
+      <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас и контакты</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">☾ Тёмная</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-open">Меню</span><span class="burger-close">Закрыть ×</span></button>
+    </div>
+  </header>
+
+  <main class="container admin">
+    <p class="eyebrow">SLICE HOUSE / УПРАВЛЕНИЕ</p>
+    <h1>Зал и меню</h1>
+    <section>
+      <div class="section-heading">
+        <h2>Бронирования</h2>
+        <button class="details-btn" id="refresh">Обновить</button>
+      </div>
+      <div id="bookings" aria-live="polite">Загрузка…</div>
+    </section>
+    <section>
+      <h2>Добавить пиццу</h2>
+      <form id="pizza-form" class="booking-form">
+        <div class="form-field"><label for="name">Название</label><input id="name" name="name" maxlength="100" required></div>
+        <div class="form-field"><label for="category">Категория</label>
+          <select id="category" name="category">
+            <option value="classic">Классика</option>
+            <option value="meat">Мясные</option>
+            <option value="veggie">Вегетарианские</option>
+          </select>
+        </div>
+        <div class="form-field"><label for="size">Размер</label><input id="size" name="size" value="30 см" maxlength="20" required></div>
+        <div class="form-field"><label for="price">Цена, ₸</label><input id="price" name="price" type="number" min="1" max="2147483647" required></div>
+        <div class="form-field"><label for="ingredients">Состав</label><input id="ingredients" name="ingredients" maxlength="1000" required></div>
+        <div class="form-field"><label for="image">Фото (необязательно)</label><input id="image" name="image" type="url" placeholder="https://" maxlength="2048"></div>
+        <button class="button" type="submit">Добавить в меню</button>
+      </form>
+      <p id="notice" role="status"></p>
+    </section>
+    <section>
+      <h2>Пиццы в меню</h2>
+      <div id="pizzas" aria-live="polite">Загрузка…</div>
+    </section>
+  </main>
+</body>
+</html>

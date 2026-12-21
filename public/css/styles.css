@@ -1,0 +1,288 @@
+/* Общий CSS для трёх страниц Slice House. */
+
+/* 1. Сброс отступов и единый стиль */
+* { box-sizing: border-box; }
+body { margin: 0; background-color: var(--bg); color: var(--text); font-family: Arial, sans-serif; font-size: 16px; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.12; }
+h2 { font-size: 2.8rem; margin-bottom: 0; }
+h3 { font-size: 1.6rem; }
+address { font-style: normal; }
+.container { width: 90%; max-width: 1180px; margin: 0 auto; }
+.eyebrow { margin-bottom: 16px; color: var(--accent); font-size: 0.7rem; font-weight: bold; letter-spacing: 2px; }
+.button { display: inline-block; padding: 14px 24px; border: 1px solid var(--accent); border-radius: 4px; background-color: var(--accent); color: #fff; font-size: 0.9rem; font-weight: bold; }
+.button:hover { background-color: var(--accent-dark); border-color: var(--accent-dark); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.text-link { display: inline-block; color: var(--accent); border-bottom: 1px solid var(--accent); overflow-wrap: anywhere; }
+.text-link:hover { color: var(--accent-dark); border-color: var(--accent-dark); }
+
+/* 2. Общая шапка и активная ссылка */
+.site-header { border-bottom: 1px solid var(--border); }
+.header-content { display: flex; align-items: center; gap: 24px; padding: 20px 0; }
+.logo { font-family: Georgia, serif; font-size: 3rem; font-weight: bold; letter-spacing: -1.5px; line-height: 1; }
+.logo span { color: var(--accent); }
+.main-nav { flex: 1; min-width: 0; }
+.nav-list { display: flex; justify-content: flex-end; gap: 32px; margin: 0; padding: 0; list-style: none; }
+.nav-list a { display: inline-block; padding: 8px 0; font-size: 0.9rem; border-bottom: 2px solid transparent; }
+.nav-list a:hover { color: var(--accent); }
+.nav-list a.active { color: var(--accent); border-color: var(--accent); font-weight: bold; }
+.burger { display: none; }
+
+/* 3. Главная, секция 1: две колонки */
+.hero { display: flex; align-items: center; gap: 48px; padding-top: 60px; padding-bottom: 60px; }
+.hero-copy, .hero-photo { flex: 1; min-width: 0; }
+h1 { font-size: 3.6rem; letter-spacing: -2px; margin-bottom: 24px; }
+h1 span { color: var(--accent); }
+.hero-description { max-width: 400px; color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+.hero-note { color: var(--muted); font-size: 0.8rem; margin-top: 28px; margin-bottom: 0; }
+.hero-photo img { width: 100%; border-radius: 90px 4px 4px 4px; }
+.hero-photo figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 14px; color: var(--muted); font-size: 0.7rem; }
+.hero-photo figcaption span:last-child { letter-spacing: 1px; }
+
+/* 4. Главная, секция 2: широкие строки */
+.moments-section { background-color: var(--bg-alt); padding: 60px 0; }
+.center-heading { text-align: center; margin-bottom: 36px; }
+.moments-list { margin: 0; padding: 0; list-style: none; }
+.moments-list li { display: flex; align-items: center; gap: 28px; padding: 24px 0; border-top: 1px solid var(--border2); }
+.moments-list li:last-child { border-bottom: 1px solid var(--border2); }
+.moment-number { flex: 0 0 55px; color: var(--accent); font-family: Georgia, serif; font-size: 2rem; }
+.moments-list h3 { flex: 1; font-size: 1.5rem; margin-bottom: 0; }
+.moments-list p { flex: 1.4; color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+
+/* 5. Меню, секция 1: карточки */
+.menu-section { padding-top: 65px; padding-bottom: 50px; }
+.section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
+.section-heading > p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+.pizza-list { display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px; }
+.pizza-card { display: flex; flex-direction: column; flex: 1 1 280px; min-width: 0; border: 1px solid var(--border); border-radius: 6px; background-color: var(--card); }
+.pizza-card:hover { border-color: var(--accent); }
+.pizza-card img { width: 100%; border-radius: 5px 5px 0 0; }
+.card-content { display: flex; flex-direction: column; flex: 1; padding: 22px; }
+.pizza-category { color: var(--muted); font-size: 0.65rem; letter-spacing: 1px; margin-bottom: 12px; }
+.card-content h3 { margin-bottom: 14px; font-size: 1.8rem; }
+.ingredients { color: var(--muted); font-size: 0.85rem; margin-bottom: 22px; }
+.card-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: auto; border-top: 1px solid var(--border3); padding-top: 16px; }
+.card-bottom strong { color: var(--accent); font-size: 1.15rem; }
+.card-bottom span { color: var(--muted); font-size: 0.7rem; }
+.menu-note { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 24px; margin-bottom: 0; }
+
+/* 6. Меню, секция 2: список + вложенные памятки */
+.pairings-section { display: flex; align-items: flex-start; gap: 60px; border-top: 1px solid var(--border); padding-top: 45px; padding-bottom: 65px; }
+.drinks-column { flex: 1.5; min-width: 0; }
+.drinks-list { list-style: none; padding: 0; margin: 28px 0 0; }
+.drinks-list li { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-bottom: 1px solid var(--border); padding: 20px 0; }
+.drinks-list h3 { font-size: 1.3rem; margin-bottom: 5px; }
+.drinks-list p { color: var(--muted); font-size: 0.8rem; margin-bottom: 0; }
+.drinks-list strong { color: var(--accent); white-space: nowrap; }
+.pairing-notes { flex: 1; min-width: 0; }
+.takeaway-note { background-color: #333f31; color: #faf7ef; padding: 28px; border-radius: 6px; }
+.takeaway-note .eyebrow { color: #e8b394; }
+.takeaway-note h3 { margin-bottom: 16px; font-size: 1.9rem; }
+.takeaway-note > p:last-child { color: #e1e3d7; margin-bottom: 0; font-size: 0.9rem; }
+.sharing-note { border-left: 3px solid var(--accent); margin-top: 20px; padding: 4px 0 4px 20px; }
+.sharing-note p { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+/* 7. О нас, секция 1: вертикальная история с широкой фотографией */
+.story-section { background-color: #333f31; color: #faf7ef; padding: 65px 0; }
+.story-copy { max-width: 680px; text-align: center; margin: 0 auto 36px; }
+.story-section .eyebrow { color: #e8b394; }
+.story-intro { color: #e8b394; font-family: Georgia, serif; font-size: 1.3rem; margin-top: 24px; }
+.story-copy > p:last-child { color: #e1e3d7; font-size: 0.95rem; margin-bottom: 0; }
+.story-photo img { width: 100%; border-radius: 6px; }
+.story-photo figcaption { text-align: center; color: #e1e3d7; font-family: Georgia, serif; font-style: italic; padding-top: 18px; }
+
+/* 8. Контакты: адрес и четыре небольших блока */
+.contacts-section { padding-top: 65px; padding-bottom: 65px; }
+.contact-layout { display: flex; gap: 36px; align-items: stretch; }
+.address-card { flex: 0 0 36%; min-width: 0; padding: 32px; border: 1px solid var(--border); border-radius: 6px; background-color: var(--bg-alt); }
+.address-symbol { display: block; color: var(--accent); font-size: 3rem; line-height: 1; margin-bottom: 20px; }
+.address-card h3 { font-size: 1.8rem; margin-bottom: 16px; }
+.address-card p { margin-bottom: 20px; }
+.address-note { color: var(--muted); font-size: 0.9rem; }
+.contact-facts { display: flex; flex-wrap: wrap; gap: 28px; flex: 1; min-width: 0; }
+.contact-facts article { flex: 1 1 40%; border-top: 2px solid var(--accent); padding-top: 20px; }
+.contact-facts h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.contact-facts p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0; }
+
+/* 9. Общий футер: четыре колонки на десктопе */
+.site-footer { border-top: 1px solid var(--border); background-color: var(--bg-alt); padding: 40px 0 24px; }
+.footer-columns { display: flex; flex-wrap: wrap; gap: 32px; }
+.footer-columns > div, .footer-columns > nav { flex: 1 1 0; min-width: 0; }
+.footer-brand .logo { display: inline-block; font-size: 2.1rem; margin-bottom: 20px; }
+.footer-brand p, .footer-contact address { font-size: 0.8rem; color: var(--muted); line-height: 1.8; }
+.footer-contact a { overflow-wrap: anywhere; }
+.footer-columns h2 { font-family: Arial, sans-serif; font-size: 0.9rem; font-weight: bold; margin-bottom: 18px; }
+.footer-columns ul { margin: 0; padding: 0; list-style: none; }
+.footer-columns li { margin-bottom: 8px; font-size: 0.8rem; }
+.footer-columns a:hover { color: var(--accent); text-decoration: underline; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--border2); padding-top: 22px; margin-top: 32px; }
+.footer-bottom p { color: var(--muted); font-size: 0.7rem; margin-bottom: 0; }
+
+/* 10. Планшет: 768–1023px. Десктоп использует базовые правила. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .logo { font-size: 2.4rem; }
+  .nav-list { gap: 22px; }
+  .hero { gap: 28px; padding-top: 45px; padding-bottom: 45px; }
+  h1 { font-size: 2.8rem; }
+  h2 { font-size: 2.4rem; }
+  .moments-list li { gap: 20px; }
+  .moments-list h3 { font-size: 1.3rem; }
+  .pizza-card { flex-basis: 40%; }
+  .pizza-card:last-child { flex-grow: 0; }
+  .pairings-section { gap: 28px; }
+  .takeaway-note { padding: 22px; }
+  .contact-layout { gap: 24px; }
+  .address-card { padding: 24px; }
+  .contact-facts { gap: 20px; }
+  .contact-facts article { flex-basis: 100%; }
+  .footer-columns > div, .footer-columns > nav { flex-basis: 40%; }
+}
+
+/* 11. Телефон: менее 768px. Бургер управляется JavaScript. */
+@media (max-width: 767px) {
+  .header-content { flex-wrap: wrap; gap: 12px; padding: 18px 0; }
+  .logo { font-size: 1.8rem; }
+  .burger { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 8px 12px; margin-left: auto; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: 0.85rem; cursor: pointer; }
+  .burger-lines { display: flex; flex-direction: column; gap: 4px; width: 20px; }
+  .burger-lines > span { display: block; height: 2px; background-color: var(--accent); }
+  .burger-close { display: none; }
+  .main-nav { display: none; flex-basis: 100%; border-top: 1px solid var(--border); padding-top: 12px; }
+  .nav-list { flex-direction: column; align-items: stretch; gap: 4px; }
+  .nav-list a { display: block; padding: 12px; border-bottom: 0; border-left: 3px solid transparent; }
+  .nav-list a.active { border-left-color: var(--accent); background-color: var(--bg-alt); }
+
+  h1 { font-size: 2.9rem; }
+  h2 { font-size: 2.2rem; }
+  .hero { flex-direction: column; align-items: stretch; gap: 30px; padding-top: 36px; padding-bottom: 36px; }
+  .hero-photo img { border-top-left-radius: 60px; }
+  .hero-description { max-width: 100%; }
+  .hero-note { margin-top: 20px; }
+  .moments-section { padding: 40px 0; }
+  .moments-list li { flex-wrap: wrap; align-items: flex-start; gap: 12px 18px; }
+  .moment-number { flex-basis: 40px; font-size: 1.6rem; }
+  .moments-list h3 { flex-basis: 70%; font-size: 1.3rem; }
+  .moments-list p { flex-basis: 100%; padding-left: 58px; }
+  .section-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .menu-section { padding-top: 40px; padding-bottom: 36px; }
+  .pizza-list { flex-direction: column; }
+  .pizza-card { flex-basis: auto; }
+  .pairings-section { flex-direction: column; gap: 28px; padding-top: 36px; padding-bottom: 40px; }
+  .drinks-column, .pairing-notes { width: 100%; }
+  .story-section { padding: 40px 0; }
+  .story-copy { text-align: left; }
+  .contacts-section { padding-top: 40px; padding-bottom: 40px; }
+  .contact-layout { flex-direction: column; gap: 28px; }
+  .address-card { flex-basis: auto; padding: 26px; }
+  .contact-facts { flex-direction: column; gap: 22px; }
+  .contact-facts article { flex-basis: auto; padding-top: 16px; }
+  /* По требованиям все колонки футера на телефоне идут в один столбец. */
+  .footer-columns { flex-direction: column; gap: 28px; }
+  .footer-columns > div, .footer-columns > nav { flex-basis: auto; }
+  .footer-brand p { margin-bottom: 0; }
+  .footer-bottom { flex-direction: column; gap: 12px; }
+}
+
+@media (max-width: 380px) {
+  h1 { font-size: 2.45rem; }
+  h2 { font-size: 1.95rem; }
+  .card-content { padding: 18px; }
+  .moments-list p { padding-left: 0; }
+  .takeaway-note { padding: 22px; }
+  .address-card { padding: 22px; }
+}
+
+/* ===== Midterm 2: тема, бургер на JS, фильтры, модальное окно, форма ===== */
+:root { --bg: #faf7ef; --text: #292c24; --muted: #64675c; --accent: #ad3b27; --accent-dark: #842d1e; --border: #ddd9cf; --border2: #c9c5b8; --border3: #e7e2d7; --bg-alt: #ede9dc; --card: #fffdf7; }
+body.dark { --bg: #171915; --text: #ece8dc; --muted: #a9ab9f; --accent: #e0705a; --accent-dark: #c95a44; --border: #3b3e34; --border2: #4b4e42; --border3: #33362d; --bg-alt: #22251e; --card: #1f221b; }
+body.dark .button { color: #171915; }
+body.dark .filter-btn.active { color: #171915; }
+body.dark .error { color: #ff8a80; }
+.is-hidden { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.burger { background: transparent; font-family: inherit; }
+.theme-toggle { padding: 8px 14px; border: 1px solid var(--border2); border-radius: 4px; background: transparent; color: var(--text); font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:focus-visible, .burger:focus-visible, .filter-btn:focus-visible, .details-btn:focus-visible, .modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.pizza-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.menu-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 28px; }
+.search-input, .sort-select { padding: 12px 14px; border: 1px solid var(--border2); border-radius: 4px; background: var(--card); color: var(--text); font-family: inherit; font-size: 0.9rem; }
+.search-input { flex: 1 1 220px; min-width: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-btn { padding: 10px 16px; border: 1px solid var(--border2); border-radius: 4px; background: transparent; color: var(--text); font-family: inherit; font-size: 0.85rem; cursor: pointer; }
+.filter-btn:hover { border-color: var(--accent); }
+.filter-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+.details-btn { padding: 8px 14px; border: 1px solid var(--accent); border-radius: 4px; background: transparent; color: var(--accent); font-family: inherit; font-size: 0.8rem; cursor: pointer; }
+.details-btn:hover { background: var(--accent); color: #fff; }
+.status-message { padding: 40px 0; text-align: center; color: var(--muted); }
+.error-message { color: #c62828; }
+body.dark .error-message { color: #ff8a80; }
+.empty-message { padding: 40px 0; text-align: center; color: var(--muted); }
+
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, 0.6); }
+.modal-box { position: relative; width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; border-radius: 8px; background: var(--card); }
+.modal-box img { width: 100%; border-radius: 8px 8px 0 0; }
+.modal-body { padding: 24px; }
+.modal-body h3 { margin-bottom: 12px; }
+.modal-price { margin: 0; color: var(--accent); font-size: 1.3rem; font-weight: bold; }
+.modal-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--card); color: var(--text); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+body.modal-open { overflow: hidden; }
+
+.booking-section { padding-top: 45px; padding-bottom: 65px; border-top: 1px solid var(--border); }
+.booking-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 28px; }
+.form-field { min-width: 0; }
+.form-field label { display: block; margin-bottom: 6px; font-size: 0.85rem; font-weight: bold; }
+.form-field input { width: 100%; padding: 12px 14px; border: 1px solid var(--border2); border-radius: 4px; background: var(--card); color: var(--text); font-family: inherit; font-size: 0.95rem; }
+.form-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.form-field input.invalid { border-color: #c62828; }
+.form-field input.valid { border-color: #2e7d32; }
+.error { min-height: 1.3em; margin: 6px 0 0; color: #c62828; font-size: 0.8rem; }
+.booking-form .button { grid-column: 1 / -1; justify-self: start; font-family: inherit; cursor: pointer; }
+.form-success { margin-top: 24px; padding: 16px 20px; border-left: 3px solid #2e7d32; background: var(--bg-alt); }
+
+@media (max-width: 767px) {
+  .theme-toggle { min-height: 44px; margin-left: auto; }
+  .burger { margin-left: 0; }
+  .main-nav.open { display: block; }
+  .burger[aria-expanded="true"] .burger-lines, .burger[aria-expanded="true"] .burger-open { display: none; }
+  .burger[aria-expanded="true"] .burger-close { display: inline; }
+  .booking-form { grid-template-columns: 1fr; }
+  .modal-body { padding: 18px; }
+}
+
+/* Дополнительные исправления адаптивности и доступности. */
+body.dark { color-scheme: dark; }
+button { cursor: pointer; }
+.search-input, .sort-select { max-width: 100%; }
+.pizza-card img { aspect-ratio: 10 / 7; object-fit: cover; background: var(--bg-alt); }
+.hero-photo img, .story-photo img, .modal-box img { object-fit: cover; background: var(--bg-alt); }
+@media (max-width: 767px) {
+  .main-nav { order: 4; }
+  .pizza-list { grid-template-columns: minmax(0, 1fr); }
+  .sort-select, .search-input { width: 100%; }
+  .search-input { flex-basis: 100%; }
+  .hero-copy { text-align: center; }
+  .booking-form .button { justify-self: stretch; }
+}
+@media (max-width: 480px) {
+  .header-content { gap: 8px; }
+  .header-content .logo { font-size: 1.55rem; }
+  .theme-toggle { padding: 8px; font-size: .8rem; }
+  .burger { padding: 8px; gap: 6px; font-size: .8rem; }
+}
+
+#story-title, #menu-title, .admin h1 { font-size: clamp(2rem,5vw,2.8rem); margin: 0; }
+.admin { padding-block: 48px; }
+.admin section { padding-block: 32px; border-bottom: 1px solid var(--border); }
+.admin h2 { font-size: 1.85rem; margin-bottom: 18px; }
+.admin select { width: 100%; padding: 12px; background:var(--card); color:var(--text); border:1px solid var(--border2); border-radius:4px; font:inherit; }
+.admin article { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:16px 0; border-top:1px solid var(--border); }
+.admin article span { color:var(--muted); }
+.admin, .pizza-card, .modal, .form-success { overflow-wrap:anywhere; }
+#notice { margin-top:16px; }
+.form-success.error { border-color:currentColor; }
+button:disabled { opacity:.6; cursor:wait; }

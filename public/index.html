@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slice House — учебный сайт пиццерии: меню, история и контакты.">
+  <title>Slice House — хорошая пицца, хорошая компания</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html" aria-label="Slice House — главная">Slice House<span>.</span></a>
+      <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="active" href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="menu.html">Меню</a></li>
+          <li><a href="about.html">О нас и контакты</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">☾ Тёмная</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-open">Меню</span><span class="burger-close">Закрыть ×</span></button>
+    </div>
+  </header>
+
+  <main>
+      <!-- Секция 1: единственный Hero — две колонки, текст и большая фотография. -->
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">ПИЦЦЕРИЯ • АЛМАТЫ</p>
+          <h1 id="hero-title">Хорошая пицца.<br><span>Хорошая компания.</span></h1>
+          <p class="hero-description">Хрустящая корочка, тянущийся сыр и ещё один повод собраться за одним столом.</p>
+          <a class="button" href="menu.html">Посмотреть меню ↗</a>
+          <p class="hero-note">Из печи — прямо к вашему столу.</p>
+        </div>
+        <figure class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&amp;h=900&amp;fit=crop&amp;q=85" width="1200" height="900" alt="Пицца с сыром и грибами на деревянном столе">
+          <figcaption><span>Вкусно быть вместе</span><span>BUON APPETITO!</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- Секция 2: центрированный заголовок и вертикальный список широких строк.
+           На телефоне каждая строка становится двумя вложенными рядами. -->
+      <section class="moments-section" aria-labelledby="moments-title">
+        <div class="container">
+          <div class="center-heading"><p class="eyebrow">ПОВОД НАЙДЁТСЯ</p><h2 id="moments-title">Один стол. Много историй.</h2></div>
+          <ol class="moments-list">
+            <li><span class="moment-number">01</span><h3>Встреча с друзьями</h3><p>Разделить большую пиццу, обсудить новости и заказать ещё одну.</p></li>
+            <li><span class="moment-number">02</span><h3>Перерыв между парами</h3><p>Немного отдохнуть от учёбы и вернуться к делам с хорошим настроением.</p></li>
+            <li><span class="moment-number">03</span><h3>Вечер без спешки</h3><p>Оставить заботы за дверью и провести время с теми, кто рядом.</p></li>
+          </ol>
+        </div>
+      </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand"><a class="logo" href="index.html">Slice House<span>.</span></a><p>Хорошая пицца.<br>Хорошая компания.</p></div>
+        <div class="footer-contact"><h2>Контакты</h2><address>Алматы, Казахстан<br><a href="mailto:hello@slicehouse.example">hello@slicehouse.example</a><br>Ежедневно, 11:00 — 23:00</address></div>
+        <nav class="footer-nav" aria-label="Навигация в подвале"><h2>Страницы</h2><ul><li><a href="index.html">Главная</a></li><li><a href="menu.html">Меню</a></li><li><a href="about.html">О нас и контакты</a></li></ul></nav>
+        <div class="footer-social"><h2>Социальные сети</h2><ul><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li><li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Slice House. Учебный проект.</p><p>Пиццерия, цены и контакты вымышленные.<br>Ссылки на социальные сети ведут на главные страницы платформ.</p></div>
+    </div>
+  </footer>
+</body>
+</html>

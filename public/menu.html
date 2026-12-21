@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Slice House — учебный сайт пиццерии: меню, история и контакты.">
+  <title>Меню — Slice House</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/modal.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html" aria-label="Slice House — главная">Slice House<span>.</span></a>
+      <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a class="active" href="menu.html" aria-current="page">Меню</a></li>
+          <li><a href="about.html">О нас и контакты</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-pressed="false">☾ Тёмная</button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="main-navigation"><span class="burger-lines" aria-hidden="true"><span></span><span></span><span></span></span><span class="burger-open">Меню</span><span class="burger-close">Закрыть ×</span></button>
+    </div>
+  </header>
+
+  <main>
+      <!-- Секция 3: заголовок с пояснением и три карточки в ряд.
+           На планшете карточки переносятся, на телефоне идут столбцом. -->
+      <section class="menu-section container" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">НАШЕ МЕНЮ</p><h1 id="menu-title">Найди свою пиццу</h1></div>
+          <p>Восемь пицц.<br>Одна любовь к пицце.</p>
+        </div>
+        <div class="menu-tools">
+          <label class="visually-hidden" for="search">Поиск по названию</label>
+          <input class="search-input" id="search" type="search" placeholder="Поиск по названию…" autocomplete="off">
+          <div class="filters" role="group" aria-label="Категории пиццы">
+            <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">Все</button>
+            <button class="filter-btn" type="button" data-category="classic" aria-pressed="false">Классика</button>
+            <button class="filter-btn" type="button" data-category="meat" aria-pressed="false">Мясные</button>
+            <button class="filter-btn" type="button" data-category="veggie" aria-pressed="false">Вегетарианские</button>
+          </div>
+          <label class="visually-hidden" for="sort">Сортировка</label>
+          <select class="sort-select" id="sort">
+            <option value="default">Без сортировки</option>
+            <option value="price-asc">Цена: по возрастанию</option>
+            <option value="price-desc">Цена: по убыванию</option>
+            <option value="name-asc">Название: А → Я</option>
+            <option value="name-desc">Название: Я → А</option>
+          </select>
+        </div>
+        <div class="pizza-list" id="pizza-list"></div>
+        <p class="status-message" id="loading-message" role="status">Загрузка меню…</p>
+        <p class="status-message error-message is-hidden" id="error-message" role="alert">Не удалось загрузить меню. <button class="details-btn" id="retry-btn" type="button">Повторить</button></p>
+        <p class="empty-message is-hidden" id="empty-message" role="status">Ничего не найдено. Попробуйте другой запрос или категорию.</p>
+        <p class="menu-note">Фотографии иллюстративные. Если у вас есть аллергия, уточните состав перед заказом.</p>
+      </section>
+
+      <!-- Секция 4: неравные колонки. Слева список напитков, справа вложенные
+           друг под другом памятка и отдельный блок с советом. -->
+      <section class="pairings-section container" aria-labelledby="pairings-title">
+        <div class="drinks-column">
+          <p class="eyebrow">ИДЕАЛЬНАЯ ПАРА</p><h2 id="pairings-title">Что-то к пицце?</h2>
+          <ul class="drinks-list">
+            <li><div><h3>Домашний лимонад</h3><p>Лимон и мята · 400 мл</p></div><strong>900 ₸</strong></li>
+            <li><div><h3>Холодный чай</h3><p>Персик или лимон · 400 мл</p></div><strong>700 ₸</strong></li>
+            <li><div><h3>Американо</h3><p>Свежесваренный кофе · 200 мл</p></div><strong>650 ₸</strong></li>
+          </ul>
+        </div>
+        <aside class="pairing-notes" aria-label="Советы по выбору">
+          <div class="takeaway-note"><p class="eyebrow">МОЖНО С СОБОЙ</p><h3>Любимый вкус — где угодно.</h3><p>Выберите пиццу и напиток у кассы. Мы упакуем заказ, чтобы его было удобно забрать.</p></div>
+          <div class="sharing-note"><strong>Для компании</strong><p>Возьмите разные пиццы и попробуйте по кусочку каждой.</p></div>
+        </aside>
+      </section>
+    <div class="modal is-hidden" id="modal">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+        <img id="modal-image" src="images/pizza-placeholder.svg" alt="" width="800" height="560">
+        <div class="modal-body">
+          <p class="pizza-category" id="modal-category"></p>
+          <h3 id="modal-title"></h3>
+          <p class="ingredients" id="modal-ingredients"></p>
+          <p class="modal-price" id="modal-price"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-brand"><a class="logo" href="index.html">Slice House<span>.</span></a><p>Хорошая пицца.<br>Хорошая компания.</p></div>
+        <div class="footer-contact"><h2>Контакты</h2><address>Алматы, Казахстан<br><a href="mailto:hello@slicehouse.example">hello@slicehouse.example</a><br>Ежедневно, 11:00 — 23:00</address></div>
+        <nav class="footer-nav" aria-label="Навигация в подвале"><h2>Страницы</h2><ul><li><a href="index.html">Главная</a></li><li><a href="menu.html">Меню</a></li><li><a href="about.html">О нас и контакты</a></li></ul></nav>
+        <div class="footer-social"><h2>Социальные сети</h2><ul><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li><li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Slice House. Учебный проект.</p><p>Пиццерия, цены и контакты вымышленные.<br>Ссылки на социальные сети ведут на главные страницы платформ.</p></div>
+    </div>
+  </footer>
+</body>
+</html>
